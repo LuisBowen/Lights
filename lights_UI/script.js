@@ -652,13 +652,10 @@ initializeEventMenu();
 
 if (DEV_MODE) {
 
-    for (const id of ["finishButton", "launchButton"]) {
+    const button = document.getElementById("launchButton");
 
-        const button = document.getElementById(id);
-
-        button.disabled = true;
-        button.title = "Unavailable in local development mode";
-    }
+    button.disabled = true;
+    button.title = "Unavailable in local development mode";
 }
 
 
