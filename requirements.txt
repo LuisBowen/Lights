@@ -1,0 +1,12 @@
+# Lights - Frontend Demonstration
+#
+# Tested target Python version: 3.13.5 (project environment)
+#
+# No third-party Python packages are required
+# for the standalone frontend demonstration.
+#
+# The frontend uses native HTML, CSS and JavaScript.
+# The HTTP server is provided by Python's standard library.
+#
+# For hardware execution dependencies, see
+# requirements-hardware.txt.

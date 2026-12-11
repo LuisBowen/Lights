@@ -283,6 +283,9 @@ async function loadSongNotes() {
 
 
 async function loadSongTriggers() {
+    if (DEV_MODE) {
+        return [];
+    }
     const response = await fetch(
         "/api/song-trigs?name=" +
         encodeURIComponent(songName),
@@ -304,6 +307,9 @@ async function loadSongTriggers() {
 
 
 async function loadSongLEs() {
+    if (DEV_MODE) {
+        return [];
+    }
     const response = await fetch(
         "/api/song-LEs?name=" +
         encodeURIComponent(songName),

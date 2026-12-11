@@ -1,0 +1,28 @@
+# Lights - Hardware Execution Dependencies
+#
+# Target platform: Raspberry Pi OS
+# Original Python environment: 3.13.5
+#
+# Assumes hardware and system-level dependencies
+# have already been configured.
+
+# Web server
+Flask
+
+# MIDI communication
+mido
+python-rtmidi
+
+# LED strand control
+Adafruit-Blinka
+adafruit-circuitpython-neopixel
+rpi-ws281x==5.0.0
+
+# USB communication
+PyUSB
+
+# OLA Python bindings are provided by the system.
+# These are not installed through pip.
+#
+# A custom rpi-ws281x build may be required to
+# reproduce the original hardware configuration.
