@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piano Visualizer</title>
+
+<link rel="stylesheet" href="combinedStyle.css">
+</head>
+
+<body>
+    <div id="loadingOverlay">
+        <span>Loading...</span>
+    </div>
+
+    <div class="app">
+
+        <div class="visualizer">
+            <div class="notes-section">
+                <div class="song-time">
+                    <span id="songTime">0:0:00</span>
+                </div>
+
+                <!-- Fixed project tempo and time signature -->
+                <!-- Expandable music settings and playback controls -->
+                <div class="music-settings">
+
+                    <!-- Static music settings -->
+                    <div class="music-values">
+                        <div class="setting">
+                            <span class="setting-label" id="bpmLabel">BPM:120</span>
+                            <!-- <span class="setting-value">120</span> -->
+                        </div>
+
+                        <div class="setting">
+                            <span class="setting-label" id="timeSignatureLabel">Time Signature:4/4</span>
+                            <!-- <span class="setting-value">4/4</span> -->
+                        </div>
+                    
+                        <div class="setting song-name-setting">
+                            <span class="setting-label" id="songNameLabel">
+                                Song Name
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- Playback controls: 8 equal-width sections -->
+                    <div class="transport-bar" role="group" aria-label="Playback controls">
+
+                        <!-- Rewind controls -->
+                        <button id="rewindDoubleButton" class="transport-button"
+                                type="button" title="Rewind 2×" aria-label="Rewind at 2×">
+                            ◀◀◀
+                        </button>
+
+                        <button id="rewindNormalButton" class="transport-button"
+                                type="button" title="Rewind 1×" aria-label="Rewind at 1×">
+                            ◀◀
+                        </button>
+
+                        
+                        <button id="rewindHalfButton" class="transport-button"
+                                type="button" title="Rewind 0.5×" aria-label="Rewind at 0.5×">
+                            ◀
+                        </button>
+
+                        <!-- Central Play/Pause -->
+                        <button id="playPauseButton"
+                                class="transport-button transport-playpause"
+                                type="button" aria-label="Pause playback">
+                            <span id="playPauseIcon">⏸</span>
+                        </button>
+
+                        <!-- Forward controls -->
+                        
+                         <button id="forwardHalfButton" class="transport-button"
+                                type="button" title="Forward 0.5×" aria-label="Forward at 0.5×">
+                            ▶
+                        </button>
+
+                        <button id="forwardNormalButton" class="transport-button"
+                                type="button" title="Forward 1×" aria-label="Forward at 1×">
+                            ▶▶
+                        </button>
+
+                        <button id="forwardDoubleButton" class="transport-button"
+                                type="button" title="Forward 2×" aria-label="Forward at 2×">
+                       
+                            ▶▶▶
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="keyboard-section">
+                <div id="piano"></div>
+            </div>
+        </div>
+        <!-- Right-side control panel -->
+    <div class="control-section">
+
+        <!-- Component A: Assignment controls -->
+        <div class="control-component-a">
+
+            <div class="event-menu">
+
+    <!-- Triggers -->
+    <section class="event-menu-section">
+
+        <button class="event-menu-header"
+                type="button"
+                aria-expanded="false"
+                aria-controls="triggerWorkspace">
+            <span class="event-menu-arrow" aria-hidden="true">›</span>
+            Triggers
+        </button>
+
+        <div id="triggerWorkspace"
+             class="event-menu-workspace"
+             hidden>
+
+            <div class="trigger-panel-layout">
+
+                <!-- Left: Scrollable Trigger list -->
+                <div id="triggerPanelList"
+                     class="trigger-panel-list"
+                     role="group"
+                     aria-label="Triggers">
+                </div>
+
+                <!-- Right: Create/Delete controls -->
+                <div class="trigger-panel-actions">
+
+                    <button id="deleteTriggerButton"
+                            type="button"
+                            disabled>
+                        Delete
+                    </button>
+
+                    <button id="createTriggerButton"
+                            type="button"
+                            disabled>
+                        Create
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+            <!-- Start On -->
+            <!-- File -->
+            <section class="event-menu-section">
+
+                <button class="event-menu-header"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="fileWorkspace">
+
+                    <span class="event-menu-arrow"
+                          aria-hidden="true">›</span>
+
+                    File
+                </button>
+
+                <div id="fileWorkspace"
+                     class="event-menu-workspace"
+                     hidden>
+
+                    <button id="finishButton"
+                            type="button">
+                        Finish
+                    </button>
+                    <button id="launchButton"
+                            type="button">
+                    Launch
+                    </button>
+    
+                </div>
+
+            </section>
+            <!-- Stop On -->
+            <section class="event-menu-section">
+                <button class="event-menu-header"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="stopOnWorkspace">
+                    <span class="event-menu-arrow" aria-hidden="true">›</span>
+                    Stop On
+                </button>
+
+                <div id="stopOnWorkspace"
+                     class="event-menu-workspace" hidden>
+                    <span>Working area</span>
+                </div>
+            </section>
+
+</div>
+
+        </div>
+
+
+        <!-- Component B: Reserved for future controls -->
+        <div class="control-component-b">
+            <div class="strand1_fall"></div>
+            <div class="strand2_fall"></div>
+            <div class="strandDMX_fall"></div>
+        </div>
+
+        <div class="control-component-c">
+            <div class="strand1">
+                S1
+            </div>
+            <div class="strand2">
+                S2
+            </div>
+            <div class="strandDMX">
+                DMX
+            </div>
+        </div>
+
+    </div>
+
+    </div>
+
+
+<div id="noteMenu" class="note-menu" hidden>
+
+    <!-- Forward submenu -->
+    <button id="forwardMenuButton" type="button">
+        Push Forward ▸
+    </button>
+
+    <div id="forwardSubmenu" class="note-submenu" hidden>
+        <button id="pushQuarterButton">Quarter Note</button>
+        <button id="pushEighthButton">Eighth Note</button>
+        <button id="pushSixteenthButton">Sixteenth Note</button>
+    </div>
+
+    <!-- Backward submenu -->
+    <button id="backMenuButton" type="button">
+        Push Backward ▸
+    </button>
+
+    <div id="backSubmenu" class="note-submenu" hidden>
+        <button id="pushBackQuarterButton">Quarter Note</button>
+        <button id="pushBackEighthButton">Eighth Note</button>
+        <button id="pushBackSixteenthButton">Sixteenth Note</button>
+    </div>
+
+    <hr>
+
+    <!-- Lengthen submenu -->
+    <button id="lengthenMenuButton" type="button">
+        Lengthen ▸
+    </button>
+
+    <div id="lengthenSubmenu" class="note-submenu" hidden>
+        <button id="lengthenQuarterButton">Quarter Note</button>
+        <button id="lengthenEighthButton">Eighth Note</button>
+        <button id="lengthenSixteenthButton">Sixteenth Note</button>
+    </div>
+
+
+    <!-- Shorten submenu -->
+    <button id="shortenMenuButton" type="button">
+        Shorten ▸
+    </button>
+
+    <div id="shortenSubmenu" class="note-submenu" hidden>
+        <button id="shortenQuarterButton">Quarter Note</button>
+        <button id="shortenEighthButton">Eighth Note</button>
+        <button id="shortenSixteenthButton">Sixteenth Note</button>
+    </div>
+
+    <!-- Add Event submenu -->
+    <button id="addEventButton" type="button">
+        Add Event ▸
+    </button>
+
+    <div id="addEventSubmenu" class="note-submenu" hidden>
+        <button id="addEventOptionA" type="button">ON PRESS</button>
+        <button id="addEventOptionB" type="button">ON RELEASE</button>
+    </div>
+
+    <button id="deleteNoteButton" type="button">
+        Delete Selected Notes
+    </button>
+
+</div>
+
+<script>
+(() => {
+
+    const overlay = document.getElementById("loadingOverlay");
+
+    const MINIMUM_LOADING_TIME = 2000; // 3 seconds
+    const startTime = performance.now();
+
+    function checkLoadingComplete() {
+
+        const elapsedTime = performance.now() - startTime;
+
+        // Verify all 88 piano keys exist
+        const pianoKeys = document.querySelectorAll(
+            "#piano [data-midi]"
+        );
+
+        const pianoReady = pianoKeys.length === 88;
+
+        const timeElapsed =
+            elapsedTime >= MINIMUM_LOADING_TIME;
+
+        // Wait until both conditions are satisfied
+        if (!pianoReady || !timeElapsed) {
+
+            setTimeout(checkLoadingComplete, 50);
+            return;
+        }
+
+        // Give the browser a chance to render the keyboard
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                overlay.classList.add("fade-out");
+            });
+        });
+
+        // Remove the overlay after fading
+        overlay.addEventListener(
+            "transitionend",
+            () => overlay.remove(),
+            { once: true }
+        );
+    }
+
+    checkLoadingComplete();
+
+})();
+</script>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

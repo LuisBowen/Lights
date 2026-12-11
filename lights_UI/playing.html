@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Lights - Playing</title>
+
+    <link rel="stylesheet" href="combinedStyle.css">
+</head>
+
+<body>
+
+    <main class="home-screen">
+        <h2 id="songTitle"
+            class="playing-song-title"
+            hidden>
+        </h2>
+        <div class="home-content">
+
+            <h1>LIGHTS</h1>
+
+            <h2 id="playingStatus">waiting</h2>
+
+            <div class="playing-inputs">
+
+                <div class="playing-field">
+                    <label for="tempoInput">Tempo (BPM)</label>
+
+                    <input
+                        id="tempoInput"
+                        type="number"
+                        min="40"
+                        max="250"
+                        step="1"
+                        placeholder="40–250">
+                </div>
+
+                <div class="playing-field">
+                    <label for="timeSignatureInput">
+                        Time Signature
+                    </label>
+
+                    <select id="timeSignatureInput">
+                        <option value="" selected disabled>
+                            Select
+                        </option>
+                        <option value="4/4">4/4</option>
+                        <option value="6/8">6/8</option>
+                        <option value="6/4">6/4</option>
+                    </select>
+                </div>
+
+                <div class="playing-field">
+                    <label for="songNameInput">Song Name</label>
+
+                    <input
+                        id="songNameInput"
+                        type="text"
+                        placeholder="Enter song name"
+                        autocomplete="off">
+                </div>
+
+            </div>
+
+            <button id="startStopButton"
+                    class="start-button"
+                    type="button"
+                    disabled>
+                Start
+            </button>
+
+        </div>
+    </main>
+
+    <!-- Stop confirmation dialog -->
+    <dialog id="stopDialog" class="stop-dialog">
+
+        <h2>Stop Playing</h2>
+        <p id="capturingResult"></p>
+
+        <div class="dialog-actions">
+
+            <button id="restartButton"
+                    type="button">
+                restart
+            </button>
+
+            <button id="finishButton"
+                    type="button">
+                finish
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <script src="playing.js"></script>
+
+</body>
+</html>

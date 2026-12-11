@@ -1,0 +1,146 @@
+[
+    {
+        "id": "trigger-1",
+        "startTime": 0,
+        "noteIds": [
+            0
+        ],
+        "data": {},
+        "next": "trigger-2"
+    },
+    {
+        "id": "trigger-2",
+        "startTime": 0.39,
+        "noteIds": [
+            1
+        ],
+        "data": {},
+        "next": "trigger-3"
+    },
+    {
+        "id": "trigger-3",
+        "startTime": 0.61,
+        "noteIds": [
+            2
+        ],
+        "data": {},
+        "next": "trigger-4"
+    },
+    {
+        "id": "trigger-4",
+        "startTime": 1.02,
+        "noteIds": [
+            3
+        ],
+        "data": {},
+        "next": "trigger-5"
+    },
+    {
+        "id": "trigger-5",
+        "startTime": 1.23,
+        "noteIds": [
+            4
+        ],
+        "data": {},
+        "next": "trigger-6"
+    },
+    {
+        "id": "trigger-6",
+        "startTime": 1.61,
+        "noteIds": [
+            5
+        ],
+        "data": {},
+        "next": "trigger-7"
+    },
+    {
+        "id": "trigger-7",
+        "startTime": 1.81,
+        "noteIds": [
+            6
+        ],
+        "data": {},
+        "next": "trigger-8"
+    },
+    {
+        "id": "trigger-8",
+        "startTime": 2.22,
+        "noteIds": [
+            7
+        ],
+        "data": {},
+        "next": "trigger-9"
+    },
+    {
+        "id": "trigger-9",
+        "startTime": 2.43,
+        "noteIds": [
+            8
+        ],
+        "data": {},
+        "next": "trigger-10"
+    },
+    {
+        "id": "trigger-10",
+        "startTime": 2.79,
+        "noteIds": [
+            9
+        ],
+        "data": {},
+        "next": "trigger-11"
+    },
+    {
+        "id": "trigger-11",
+        "startTime": 3.01,
+        "noteIds": [
+            10
+        ],
+        "data": {},
+        "next": "trigger-12"
+    },
+    {
+        "id": "trigger-12",
+        "startTime": 3.19,
+        "noteIds": [
+            11
+        ],
+        "data": {},
+        "next": "trigger-13"
+    },
+    {
+        "id": "trigger-13",
+        "startTime": 3.37,
+        "noteIds": [
+            12
+        ],
+        "data": {},
+        "next": "trigger-14"
+    },
+    {
+        "id": "trigger-14",
+        "startTime": 3.58,
+        "noteIds": [
+            13
+        ],
+        "data": {},
+        "next": "trigger-15"
+    },
+    {
+        "id": "trigger-15",
+        "startTime": 3.92,
+        "noteIds": [
+            14
+        ],
+        "data": {},
+        "next": "trigger-16"
+    },
+    {
+        "id": "trigger-16",
+        "startTime": 4.16,
+        "noteIds": [
+            15
+        ],
+        "data": {},
+        "next": null
+    }
+]

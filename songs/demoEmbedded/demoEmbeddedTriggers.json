@@ -1,0 +1,38 @@
+[
+    {
+        "id": "trigger-1",
+        "startTime": 0.01,
+        "endTim": 0.15000000000000002,
+        "noteIds": [
+            0,
+            1,
+            2
+        ],
+        "data": {},
+        "next": "trigger-2"
+    },
+    {
+        "id": "trigger-2",
+        "startTime": 1.89,
+        "endTim": 1.99,
+        "noteIds": [
+            10,
+            11,
+            12
+        ],
+        "data": {},
+        "next": "trigger-3"
+    },
+    {
+        "id": "trigger-3",
+        "startTime": 3.49,
+        "endTim": 3.6300000000000003,
+        "noteIds": [
+            21,
+            22,
+            23
+        ],
+        "data": {},
+        "next": null
+    }
+]

@@ -1,0 +1,1995 @@
+/* 		________________
+		|			   |
+		|			   |
+		|   Style.css  | 
+		|			   |
+		|______________|
+*/
+
+
+
+:root {
+    --lane-active-color: #84e89a;
+}
+
+/* 1. GLOBAL LAYOUT */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.app {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+.visualizer {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+}
+
+.notes-section {
+    position: relative;
+    height: 80%;
+    overflow: hidden;
+    background-color: #E8E4EE;
+}
+
+.keyboard-section {
+    height: 20%;
+    background-color: #e99a9a;
+}
+
+.control-section {
+    display: flex;
+    flex-direction: column;
+    border-left: 5px solid black;
+    width: 20%;
+    height: 100%;
+}
+/* Common dimensions for both control components */
+.control-component-a{
+    width: 100%;
+    height: 25%;
+    background-color: #6d9ee8;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* COMPONENT A: EXPANDABLE EVENT MENU */
+
+.event-menu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+/* All three sections initially share the available height */
+.event-menu-section {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+
+    transition: flex 0.2s ease;
+}
+
+/* Clickable section headers */
+.event-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 8px 0 36px;
+
+    background-color: #eeeeee;
+    border: 1px solid #888;
+
+    font-size: 15px;
+    color: black;
+    cursor: pointer;
+}
+
+/* Expansion arrow */
+.event-menu-arrow {
+    position: absolute;
+    left: 12px;
+
+    font-size: 32px;
+    line-height: 1;
+
+    transition: transform 0.2s ease;
+}
+
+/* Rotate arrow when expanded */
+.event-menu-section.is-open .event-menu-arrow {
+    transform: rotate(90deg);
+}
+
+/* Compact non-selected sections */
+.event-menu.has-open .event-menu-section {
+    flex: 0 0 22px;
+}
+
+/* Expanded section occupies remaining space */
+.event-menu.has-open .event-menu-section.is-open {
+    flex: 1 1 0;
+}
+
+/* Preserve a substantial header above the working area */
+.event-menu.has-open
+.event-menu-section.is-open
+.event-menu-header {
+    flex: 0 0 25%;
+}
+
+/* Placeholder working area */
+.event-menu-workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+
+    align-items: center;
+    justify-content: center;
+
+    background-color: #d2e1e6;
+    border: 1px solid #888;
+    border-top: none;
+
+    font-style: italic;
+    font-size: 14px;
+}
+
+.event-menu-workspace[hidden] {
+    display: none;
+}
+
+/* TRIGGERS PANEL */
+
+#triggerWorkspace {
+    padding: 6px;
+    align-items: stretch;
+    justify-content: stretch;
+    overflow: hidden;
+    font-style: normal;
+}
+
+/* Left list occupies 2/3; right controls occupy 1/3 */
+.trigger-panel-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    gap: 8px;
+}
+
+/* Scrollable list of Trigger icons */
+.trigger-panel-list {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+    gap: 5px;
+    padding: 5px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    border: 1px solid #888;
+    background: #eeeeee;
+}
+
+/* Each selectable Trigger uses the same 1:4 rectangle ratio */
+.trigger-panel-item {
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+
+    width: 100%;
+    min-height: 38px;
+    flex: 0 0 auto;
+
+    padding: 0;
+    border: none;
+    background: white;
+
+    font-family: monospace;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.trigger-panel-item span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 2px;
+}
+
+/* Red number rectangle */
+.trigger-panel-number {
+    background-color: #dc7e70;
+    border: 1px solid #ba3028;
+
+    color: white;
+    font-size: 15px;
+}
+
+/* White pitch-name rectangle */
+.trigger-panel-pitches {
+    background: white;
+    border: 1px solid #888;
+    border-left: none;
+
+    color: #111;
+    font-size: 11px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Selection feedback */
+.trigger-panel-item.is-selected {
+    outline: 3px solid #4285f4;
+    outline-offset: -3px;
+}
+
+.trigger-panel-item:hover:not(.is-selected) {
+    filter: brightness(0.95);
+}
+
+.trigger-panel-item:focus-visible {
+    outline: 3px solid #4285f4;
+    outline-offset: -3px;
+}
+
+/* Right-side buttons */
+.trigger-panel-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-evenly;
+
+    min-width: 0;
+    gap: 10px;
+    padding: 4px 0;
+}
+
+.trigger-panel-actions button {
+    flex: 1 1 0;
+    min-height: 30px;
+    min-width: 0;
+
+    padding: 4px 6px;
+
+    border: 1px solid #888;
+    border-radius: 999px;
+
+    background: white;
+    color: #222;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.trigger-panel-actions button:hover:not(:disabled) {
+    background-color: #dce8ff;
+}
+
+.trigger-panel-actions button:disabled {
+    background-color: #e5e5e5;
+    border-color: #ccc;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.control-component-b {
+    width: 100%;
+    height: 55%;
+    background-color: #79c67b;
+    display: flex;
+    flex-direction: row;
+}
+
+.control-component-c{
+    width: 100%;
+    height: 20%;
+    display: flex;
+    flex-direction: row;
+}
+
+.strand1,
+.strand2,
+.strandDMX{
+    width: 33.33%;
+    height: 100%;
+    background-color: ghostwhite;
+    border-right: 4px solid black;
+    border-top : 4px solid black;
+    color:black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+
+}
+
+.strand1.active,
+.strand2.active,
+.strandDMX.active {
+    background-color: var(--lane-active-color);
+    box-shadow: inset 0 0 20px
+        color-mix(in srgb, var(--lane-active-color) 45%, transparent);
+}
+
+
+.strand1_fall,
+.strand2_fall,
+.strandDMX_fall {
+    position: relative;
+    overflow: hidden;
+
+    width: 33.33%;
+    height: 100%;
+    background-color: ghostwhite;
+    border-right: 2px dashed #cccccc;
+}
+
+/* Lighting rectangles */
+.lane-note {
+    position: absolute;
+
+    top: 0;
+    left: 20%;
+    width: 60%;
+
+    background-color: #3498db;
+    border-radius: 4px;
+
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+
+    pointer-events: none;
+}
+
+    
+
+/* Display the current song time at the bottom-right */
+/* Song timer positioned above the hover menu */
+.song-time {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 10;
+
+    width: 80px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ffffcc;
+    border: 1px solid #cccc99;
+    border-radius: 5px;
+
+    font-size: 16px;
+    font-family: monospace;
+    font-weight: bold;
+    color: black;
+
+    pointer-events: none;
+}
+
+/* 2. FALLING NOTES AND BEAT INDICATORS */
+
+/* Share the same positioning and animation behavior. */
+.falling-note,
+.beat-line {
+    position: absolute;
+    top: 0;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+}
+
+.falling-note {
+    z-index: 1;
+    background-color: #3498db;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.falling-note.selected {
+    outline: 3px solid #ff9800;
+    outline-offset: -3px;
+    background-color: black;
+}
+
+/* Rectangle drawn during drag selection */
+.marquee-selection-box {
+    position: absolute;
+    z-index: 5;
+
+    border: 2px solid #377dff;
+    background-color: rgba(55, 125, 255, 0.15);
+
+    pointer-events: none;
+}
+
+/* Preview notes that intersect the selection box */
+.falling-note.marquee-preview {
+    outline: 3px solid #ff9800;
+    outline-offset: -3px;
+    background-color: black;
+}
+
+/* Beat indicators sit behind notes and do not intercept clicks. */
+.beat-line {
+    background-color: blueviolet;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-top: 4px dashed #aaaaaa;
+    z-index: 0;
+
+    pointer-events: none;
+    animation-name: beatFall;
+}
+
+.beat-line.downbeat {
+    border-top: 6px dashed #777777;
+}
+
+/* Display measure numbers above their corresponding downbeats */
+.measure-number {
+    position: absolute;
+    left: 8px;
+    bottom: 6px;
+
+    font-size: 15px;
+    font-weight: bold;
+    color: purple;
+    line-height: 1;
+}
+
+.beat-line.eighth {
+    border-top: 2px dashed #cccccc;
+}
+
+@keyframes fall {
+    from {
+        top: 0;
+        transform: translateY(-100%);
+        visibility: visible;
+    }
+
+    to {
+        top: 100%;
+        transform: translateY(0);
+        visibility: visible;
+    }
+}
+
+
+/* Move beat lines downward, hiding them at the piano */
+@keyframes beatFall {
+    from {
+        top: 0;
+        transform: translateY(-100%);
+        visibility: visible;
+    }
+
+    to {
+        top: 100%;
+        transform: translateY(0);
+        visibility: hidden;
+    }
+}
+
+/* 3. PIANO KEYBOARD */
+
+#piano {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.white-key {
+    flex: 1;
+    height: 100%;
+    background-color: white;
+    border: 1px solid #444;
+    position: relative;
+}
+
+.black-key {
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    background-color: #222;
+    top: 0;
+    right: -30%;
+    z-index: 2;
+}
+
+.white-key.playing,
+.black-key.playing {
+    background-color: green;
+}
+
+
+/* 4. PLAYBACK AND SPEED CONTROLS */
+
+/* Play/Pause and Rewind share the same base button style. */
+/*#playPauseButton,*/
+#rewindButton {
+    width: 60px;
+    height: 60px;
+    margin: 20px;
+    background-color: white;
+    border: 2px solid #333;
+    border-radius: 10px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#playPauseButton:hover {
+    background-color: #dddddd;
+}
+
+#rewindButton.rewinding {
+    background-color: #a8d5ff;
+}
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px;
+}
+
+.speed-control button {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.speed-control button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#speedValue {
+    min-width: 45px;
+    text-align: center;
+    font-size: 24px;
+}
+
+
+/* 5. LIGHT ASSIGNMENT CONTROLS */
+
+.assignment-controls {
+    margin: 8px;
+    justify-content: center;
+}
+
+.dropdown-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.dropdown-row select {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+    font-size: 15px;
+    background-color: white;
+    border: 1px solid #333;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#enterButton {
+    width: 50%;
+    padding: 10px;
+    font-size: 12px;
+    background-color: white;
+    border: 2px solid #333;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#enterButton:hover {
+    background-color: #dddddd;
+}
+
+/* Color the available choices and the currently selected choice. */
+#colorSelect option[value="green"] { color: green; }
+#colorSelect option[value="blue"] { color: blue; }
+#colorSelect option[value="red"] { color: red; }
+#colorSelect option[value="purple"] { color: purple; }
+#colorSelect option[value="white"] { color: black; }
+
+#colorSelect:has(option[value="green"]:checked) { color: green; }
+#colorSelect:has(option[value="blue"]:checked) { color: blue; }
+#colorSelect:has(option[value="red"]:checked) { color: red; }
+#colorSelect:has(option[value="purple"]:checked) { color: purple; }
+#colorSelect:has(option[value="white"]:checked) { color: black; }
+
+
+/* 6. TEMPO, TIME SIGNATURE, AND REFRESH */
+
+/* Collapsible tempo and time-signature overlay */
+.music-settings {
+    position: absolute;
+    top: 24px;
+    right: 4px;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: 42px;
+    height: 42px;
+    padding: 0;
+
+    background-color: #ffffcc;
+    border: 1px solid #cccc99;
+    border-radius: 5px;
+
+    overflow: hidden;
+    cursor: default;
+
+    transition: width 0.2s ease, height 0.2s ease;
+}
+/* Display a musical symbol when collapsed */
+.music-settings::before {
+    content: "♫";
+    font-size: 24px;
+    color: #333;
+}
+
+/* Hide the detailed settings when collapsed */
+.music-settings .setting {
+    display: none;
+}
+
+/* Expand the overlay when hovered */
+.music-settings:hover {
+    width: 270px;
+    height: 70px;
+    padding: 4px;
+    justify-content: center;
+}
+
+/* Static BPM and time-signature row */
+.music-values {
+    display: none;
+    width: 100%;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+.music-settings:hover .music-values {
+    display: flex;
+}
+
+/* Eight-column transport control bar */
+.transport-bar {
+    display: none;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+
+    width: 100%;
+    height: 40px;
+}
+
+/* Reveal transport bar on hover */
+.music-settings:hover .transport-bar {
+    display: grid;
+}
+
+/* Individual playback buttons */
+.transport-button {
+    min-width: 0;
+    padding: 0 1px;
+    height: 40px;
+    background-color: #eeeeee;
+    border: 1px solid #888;
+    border-radius: 0;
+
+    color: #777;
+    font-size: 12px;
+    letter-spacing: -3px;
+
+    cursor: pointer;
+}
+
+/* Center button occupies two columns */
+.transport-playpause {
+    grid-column: span 2;
+    height: 40px;
+    background-color: #b5cdfa;
+    color: #333;
+    font-size: 26px;
+    letter-spacing: normal;
+}
+
+/* Hover appearance */
+.transport-button:hover {
+    background-color: #d5d5d5;
+}
+
+/* Highlight the selected direction and speed */
+.transport-button.active {
+    background-color: #b5cdfa;
+    color: #222;
+}
+
+/* Replace the musical symbol with the settings */
+.music-settings:hover::before {
+    display: none;
+}
+
+.music-settings:hover .setting {
+    display: flex;
+}
+
+.setting {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: auto;
+    gap: 2px;
+}
+
+.setting-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: grey;
+}
+
+.setting-value {
+    display: block;
+    min-width: 35px;
+    padding: 0px 15px;
+
+    background-color: white;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background: transparent;
+    border: none;
+    font-size: 16px;
+}
+
+
+
+/* 7. NOTE EDITING CONTEXT MENU */
+
+.note-menu {
+    position: fixed;
+    z-index: 1000;
+    background-color: white;
+    border: 1px solid #444;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    padding: 5px;
+    min-width: 200px;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+}
+
+.note-menu[hidden] {
+    display: none;
+}
+
+.note-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.note-menu button:hover {
+    background-color: #eeeeee;
+}
+
+.note-submenu {
+    margin-left: 12px;
+    padding-left: 8px;
+    border-left: 2px solid #cccccc;
+    margin-bottom: 6px;
+}
+
+.note-submenu[hidden] {
+    display: none;
+}
+
+/* 8. ADD EVENT DIALOG */
+
+.add-event-dialog {
+    width: 900px;
+    height: 350px;
+
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+
+    padding: 0;
+    border: 1px solid #666;
+    border-radius: 8px;
+
+    background-color: #f7f7f7;
+    color: #222;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Darken the page behind the dialog */
+.add-event-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.add-event-dialog-content {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+}
+
+/* Header always occupies 10% */
+.add-event-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 0 0 10%;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0 18px;
+
+    border-bottom: 1px solid #aaa;
+}
+
+.add-event-dialog-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* Selected note information */
+.add-event-dialog-notes {
+    margin-bottom: 20px;
+}
+
+/* Two side-by-side dropdowns */
+.add-event-dialog-fields {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Minimalist dropdown styling */
+.add-event-dialog-fields select {
+    appearance: none;
+
+    flex: 1;
+    width: 50%;
+    min-width: 0;
+    height: 40px;
+
+    padding: 0 12px;
+
+    background-color: white;
+    border: 1px solid #333;
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: 14px;
+    text-align: center;
+    text-align-last: center;
+    color: #555;
+
+    cursor: pointer;
+}
+
+.add-event-dialog-fields select:focus-visible {
+    outline: 2px solid #6d9ee8;
+    outline-offset: 2px;
+}
+
+#closeAddEventDialog {
+    border: none;
+    background: transparent;
+
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Main content normally occupies 80% */
+.add-event-dialog-body {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(280px, 1fr));
+
+    flex: 0 0 80%;
+    min-height: 0;
+
+    overflow: auto;
+
+    font-family: monospace;
+    font-size: 16px;
+}
+
+.add-event-dialog-body p {
+    margin: 10px 0;
+}
+
+/* Footer normally occupies 10% */
+.add-event-dialog-footer {
+    display: flex;
+    flex-direction: column;
+
+    flex: 0 0 10%;
+    min-height: 0;
+
+    overflow: hidden;
+    border-top: 1px solid #aaa;
+}
+
+/* Expanded footer: 10% header, 10% body, 80% footer */
+.add-event-dialog-content.footer-expanded .add-event-dialog-body {
+    flex-basis: 10%;
+}
+
+.add-event-dialog-content.footer-expanded .add-event-dialog-footer {
+    flex-basis: 80%;
+}
+#effectSelect{
+    width:220px;
+    height:45px;
+    padding: 0 12px;
+    background-color: white;
+    border:1px solid #333;
+    border-radius: 999px;
+    font-family: monospace;
+    font-size:16px;
+    text-align: center;
+    color: #333;
+    cursor: pointer;
+}
+/* Strand range configuration */
+
+.strand-range-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.strand-range-number {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 0;
+    height: 46px;
+
+    background: #eeeeee;
+    border: 1px solid #888;
+}
+
+.strand-range-number input {
+    width: 100%;
+    min-width: 0;
+    padding: 0 4px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 22px;
+    text-align: center;
+    color: black;
+
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* Hide browser-native number arrows */
+.strand-range-number input::-webkit-inner-spin-button,
+.strand-range-number input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.strand-range-stepper {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 25px;
+
+    border-left: 1px solid #888;
+}
+
+.strand-range-stepper button {
+    flex: 1;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    color: #4285f4;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.strand-range-stepper button:first-child {
+    border-bottom: 1px solid #888;
+}
+
+.strand-range-stepper button:hover:not(:disabled) {
+    background: #dce8ff;
+}
+
+.strand-range-stepper button:disabled {
+    color: #aaa;
+    cursor: default;
+}
+
+.strand-range-number input:disabled {
+    color: #999;
+}
+
+.strand-range-separator {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.strand-full-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 116px;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.strand-full-toggle input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+/* Three equally sized body panels */
+.dialog-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-width: 0;
+    min-height: 0;
+
+    gap: 18px;
+    padding: 16px 12px;
+
+    border-right: 1px solid #888;
+    overflow: auto;
+}
+
+.dialog-panel:last-child {
+    border-right: none;
+}
+
+/* First column: distribute configuration controls vertically */
+.dialog-panel-config {
+    justify-content: space-around;
+}
+
+/* Preserve existing dropdown styling inside the first column */
+.dialog-panel-config .add-event-dialog-fields {
+    width: 100%;
+    justify-content: center;
+}
+
+.dialog-panel-config .add-event-dialog-fields select {
+    height: 40px;
+    padding: 0 6px;
+    font-size: 14px;
+}
+
+/* Compact the existing strand-range inputs for the new column */
+.dialog-panel-config .strand-range-row {
+    width: 100%;
+    margin-top: 0;
+    gap: 5px;
+}
+
+.dialog-panel-config .strand-range-number {
+    height: 40px;
+}
+
+.dialog-panel-config .strand-range-number input {
+    font-size: 16px;
+}
+
+.dialog-panel-config .strand-full-toggle {
+    flex: 0 0 100px;
+    width: 100px;
+    font-size: 11px;
+    line-height: 1.15;
+}
+
+.dialog-panel-config .strand-full-toggle input {
+    width: 18px;
+    height: 18px;
+}
+
+/* Time input and its description */
+.dialog-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    gap: 10px;
+
+    white-space: nowrap;
+    font-size: 16px;
+    color: #555;
+}
+
+.dialog-time-row input {
+    width: 85px;
+    min-width: 0;
+    height: 42px;
+
+    padding: 2px 4px;
+    border: 1px solid #888;
+    background: #eeeeee;
+
+    color: #222;
+    font-family: monospace;
+    font-size: 22px;
+    text-align: center;
+}
+
+/* ON PRESS / ON RELEASE selection pills */
+.dialog-trigger {
+    width: 175px;
+    max-width: 100%;
+    min-height: 46px;
+
+    border: none;
+    border-radius: 999px;
+
+    background: #cfe0ff;
+    color: #111;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.dialog-trigger:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.dialog-trigger.is-empty {
+    background: #dddddd;
+    color: #888;
+}
+/* Green background for ON RELEASE */
+.dialog-trigger.is-release {
+    background-color: #b7d9a8;
+    color: #111;
+}
+
+/* Two-part clickable note group */
+.dialog-note-group {
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+
+    width: 240px;
+    max-width: 100%;
+    height: 50px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* Shared styling for both rectangles */
+.dialog-note-group span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    height: 100%;
+}
+
+/* Left rectangle: arbitrary integer */
+.dialog-note-number {
+    background-color: #dc7e70;
+    border: 1px solid #ba3028;
+    color: white;
+}
+
+/* Right rectangle: selected pitches */
+.dialog-note-values {
+    background-color: white;
+    border: 1px solid #777;
+    border-left: none;
+
+    color: #111;
+
+    padding: 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Hover and keyboard focus feedback */
+.dialog-note-group:hover {
+    filter: brightness(0.95);
+}
+
+.dialog-note-group:focus-visible {
+    outline: 2px solid #4285f4;
+    outline-offset: 3px;
+}
+/* Expandable footer */
+.add-event-dialog-footer-toggle {
+    flex: 0 0 100%;
+    width: 100%;
+
+    border: none;
+    background: #eeeeee;
+
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.footer-expanded .add-event-dialog-footer-toggle {
+    flex: 0 0 40px;
+}
+
+.add-event-dialog-footer-workspace {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #d2e1e6;
+    font-style: italic;
+    color: #555;
+}
+
+.add-event-dialog-footer-workspace[hidden] {
+    display: none;
+}
+/* FALLING TRIGGER LABELS */
+
+.falling-trigger {
+    position: absolute;
+    top: 0;
+    z-index: 3;
+
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+
+    font-family: monospace;
+
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+
+   /* Allow falling Trigger labels to be clicked */
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* Left rectangle: Trigger index */
+.trigger-index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    background-color: #dc7e70;
+    border: 1px solid #ba3028;
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Right rectangle: Note names */
+.trigger-pitches {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    overflow: hidden;
+
+    padding: 0 4px;
+
+    background-color: white;
+    border: 1px solid #777;
+    border-left: none;
+    color: #111;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ENTER BUTTON IN RIGHTMOST COLUMN */
+
+.dialog-panel-secondary {
+    position: relative;
+}
+
+.dialog-enter-button {
+    align-self: flex-end;
+    margin-top: auto;
+
+    min-width: 115px;
+    min-height: 40px;
+    padding: 6px 18px;
+
+    background-color: #eeeeee;
+    border: 1px solid #666;
+    border-radius: 999px;
+
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.dialog-enter-button:hover {
+    background-color: #dce8ff;
+}
+
+
+/* TRIGGER SELECTION POPUP */
+
+.trigger-picker-dialog {
+    width: 420px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+
+    padding: 0;
+
+    background-color: #f7f7f7;
+    border: 1px solid #666;
+    border-radius: 8px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.trigger-picker-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.trigger-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 16px;
+    border-bottom: 1px solid #aaa;
+}
+
+.trigger-picker-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+#closeTriggerPicker {
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Scrollable Trigger choices */
+.trigger-picker-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    max-height: 280px;
+    overflow-y: auto;
+
+    padding: 12px;
+}
+
+.trigger-picker-choice {
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+
+    width: 100%;
+    min-height: 46px;
+    padding: 0;
+
+    border: none;
+    background: white;
+
+    font-family: monospace;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.trigger-picker-choice span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 4px;
+}
+
+/* Number section */
+.trigger-picker-number {
+    background-color: #dc7e70;
+    border: 1px solid #ba3028;
+    color: white;
+    font-size: 18px;
+}
+
+/* Pitch-name section */
+.trigger-picker-pitches {
+    background-color: white;
+    border: 1px solid #777;
+    border-left: none;
+
+    color: #111;
+    font-size: 14px;
+    overflow: hidden;
+}
+
+/* Selected Trigger */
+.trigger-picker-choice.is-selected {
+    outline: 3px solid #4285f4;
+    outline-offset: 2px;
+}
+
+.trigger-picker-choice:hover {
+    filter: brightness(0.95);
+}
+
+/* File workspace */
+
+#fileWorkspace {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 6px;
+}
+
+#finishButton,
+#launchButton {
+    width: 70%;
+    max-width: 180px;
+    padding: 12px 16px;
+    flex-shrink: 0;
+
+    background-color: white;
+    border: 1px solid #666;
+    border-radius: 999px;
+
+    color: #222;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#finishButton:hover,
+#launchButton:hover {
+    background-color: #dce8ff;
+}
+
+#launchButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+
+
+/* Startup loading overlay */
+
+#loadingOverlay {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background-color: #cccccc;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 99999;
+
+    font-size: 24px;
+    font-family: Arial, sans-serif;
+    color: #444;
+
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+/* Fade the overlay away */
+#loadingOverlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Allow the Song Name setting to use remaining space */
+.music-values .song-name-setting {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Truncate long song names visually */
+#songNameLabel {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+
+
+
+
+
+
+
+/* Add Event: centered title and Apply to all lights toggle */
+.add-event-dialog-header {
+    position: relative;
+}
+
+.add-event-dialog-header h2 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.apply-all-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: auto;
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+}
+
+.apply-all-toggle input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* The original single-light controls are untouched when unchecked. */
+.dialog-panel-config .single-light-control[hidden],
+.all-light-controls[hidden] {
+    display: none;
+}
+
+/* Grow only when all three lights are being configured. */
+/*.add-event-dialog.all-lights {
+    width: 1280px;
+    height: 560px;
+}
+*/
+.add-event-dialog.all-lights .dialog-panel-config {
+    justify-content: flex-start;
+}
+
+.all-light-controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    gap: 12px;
+}
+
+.all-light-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.all-light-group select:disabled {
+    color: #555;
+    background: #f3f3f3;
+    opacity: 1;
+    cursor: default;
+}
+
+/* 		________________
+		|			   |
+		|			   |
+		|   Home.css   | 
+		|			   |
+		|______________|
+*/
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.home-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100vw;
+    height: 100vh;
+
+    background-color: #E8E4EE;
+}
+
+.home-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.home-content h1 {
+    font-size: 64px;
+    margin: 0;
+    letter-spacing: 6px;
+}
+
+.home-content p {
+    font-size: 18px;
+    color: #555;
+}
+
+.start-button {
+    padding: 16px 40px;
+
+    background-color: #6d9ee8;
+    border: 2px solid #333;
+    border-radius: 12px;
+
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.start-button:hover {
+    background-color: #4c7dcc;
+}
+
+
+
+
+
+
+
+/* 		________________
+		|			   |
+		|			   |
+		| Playing.css  | 
+		|			   |
+		|______________|
+*/
+
+/* Playing page */
+
+#playingStatus {
+    font-family: monospace;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.playing-inputs {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.playing-field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.playing-field label {
+    font-size: 15px;
+    font-weight: bold;
+    color: #444;
+}
+
+/* Tempo number input */
+#tempoInput {
+    width: 140px;
+    height: 45px;
+
+    background: #eeeeee;
+    border: 1px solid #888;
+
+    font-family: monospace;
+    font-size: 22px;
+    text-align: center;
+    color: #222;
+}
+
+/* Time signature dropdown */
+#timeSignatureInput {
+    width: 140px;
+    height: 45px;
+
+    background: white;
+    border: 1px solid #333;
+    border-radius: 999px;
+
+    font-size: 18px;
+    text-align: center;
+    color: #333;
+
+    cursor: pointer;
+}
+
+/* Disabled Start button */
+#startStopButton:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Stop dialog */
+.stop-dialog {
+    width: 350px;
+    padding: 25px;
+
+    background: #f7f7f7;
+    border: 1px solid #666;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.stop-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    justify-content: center;
+}
+
+.dialog-actions button {
+    flex: 1;
+    padding: 12px;
+
+    background: #eeeeee;
+    border: 1px solid #666;
+    border-radius: 999px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.dialog-actions button:hover {
+    background: #dce8ff;
+}
+
+/* Song name input */
+#songNameInput {
+    width: 240px;
+    height: 45px;
+    padding: 0 12px;
+
+    background: #eeeeee;
+    border: 1px solid #888;
+
+    font-family: monospace;
+    font-size: 18px;
+    color: #222;
+}
+
+/* Allow the three fields to wrap on smaller screens */
+.playing-inputs {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Song title displayed at the top while playing */
+.home-screen {
+    position: relative;
+}
+
+.playing-song-title {
+    position: absolute;
+    top: 30px;
+    left: 24px;
+    right: 24px;
+
+    margin: 0;
+
+    text-align: center;
+    font-family: monospace;
+    font-size: 28px;
+    color: #333;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.playing-song-title[hidden] {
+    display: none;
+}
+
+/* Stop mode: red button */
+.start-button.is-stop {
+    background-color: #c94b4b;
+    border-color: #922b2b;
+    color: white;
+}
+
+.start-button.is-stop:hover {
+    background-color: #ad3535;
+}
+/* Song name input */
+#songNameInput {
+    width: 240px;
+    height: 45px;
+    padding: 0 12px;
+
+    background: #eeeeee;
+    border: 1px solid #888;
+
+    font-family: monospace;
+    font-size: 18px;
+    color: #222;
+}
+
+/* Allow the three fields to wrap on smaller screens */
+.playing-inputs {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Song title displayed at the top while playing */
+.home-screen {
+    position: relative;
+}
+
+.playing-song-title {
+    position: absolute;
+    top: 30px;
+    left: 24px;
+    right: 24px;
+
+    margin: 0;
+
+    text-align: center;
+    font-family: monospace;
+    font-size: 28px;
+    color: #333;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.playing-song-title[hidden] {
+    display: none;
+}
+
+/* Stop mode: red button */
+.start-button.is-stop {
+    background-color: #c94b4b;
+    border-color: #922b2b;
+    color: white;
+}
+
+.start-button.is-stop:hover {
+    background-color: #ad3535;
+}
+
+
+/* Scale controls ONLY in all-lights mode */
+.add-event-dialog.all-lights .all-light-controls {
+    zoom: 75%;
+}
+
+.add-event-dialog.all-lights .all-light-controls {
+    justify-content: center;
+    gap: 60px;
+}
+
+.add-event-dialog.all-lights .all-light-group {
+    gap: 6px;
+}
+
+/* Restricted note menu for falling Triggers */
+
+#noteMenu.trigger-only
+    > :not(#addEventButton):not(#addEventSubmenu) {
+
+    display: none;
+}

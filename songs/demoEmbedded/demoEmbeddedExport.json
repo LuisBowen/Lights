@@ -1,0 +1,572 @@
+{
+    "format": "lights-project",
+    "version": 1,
+    "exportedAt": "2026-12-03T17:49:43.814Z",
+    "notes": [
+        {
+            "id": 0,
+            "pitchName": "G2",
+            "note": 43,
+            "startTime": 0,
+            "duration": 0.12,
+            "inTrigger": true,
+            "triggerId": "trigger-1"
+        },
+        {
+            "id": 1,
+            "pitchName": "E2",
+            "note": 40,
+            "startTime": 0,
+            "duration": 0.12,
+            "inTrigger": true,
+            "triggerId": "trigger-1"
+        },
+        {
+            "id": 2,
+            "pitchName": "C2",
+            "note": 36,
+            "startTime": 0.01,
+            "duration": 0.14,
+            "inTrigger": true,
+            "triggerId": "trigger-1"
+        },
+        {
+            "id": 3,
+            "pitchName": "C3",
+            "note": 48,
+            "startTime": 0.28,
+            "duration": 0.18,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 4,
+            "pitchName": "D3",
+            "note": 50,
+            "startTime": 0.42,
+            "duration": 0.28,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 5,
+            "pitchName": "D#3",
+            "note": 51,
+            "startTime": 0.66,
+            "duration": 0.15,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 6,
+            "pitchName": "E3",
+            "note": 52,
+            "startTime": 0.83,
+            "duration": 0.25,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 7,
+            "pitchName": "G3",
+            "note": 55,
+            "startTime": 1.08,
+            "duration": 0.34,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 8,
+            "pitchName": "A3",
+            "note": 57,
+            "startTime": 1.25,
+            "duration": 0.28,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 9,
+            "pitchName": "C4",
+            "note": 60,
+            "startTime": 1.51,
+            "duration": 0.64,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 10,
+            "pitchName": "B1",
+            "note": 35,
+            "startTime": 1.89,
+            "duration": 0.1,
+            "inTrigger": true,
+            "triggerId": "trigger-2"
+        },
+        {
+            "id": 11,
+            "pitchName": "D2",
+            "note": 38,
+            "startTime": 1.89,
+            "duration": 0.1,
+            "inTrigger": true,
+            "triggerId": "trigger-2"
+        },
+        {
+            "id": 12,
+            "pitchName": "G1",
+            "note": 31,
+            "startTime": 1.89,
+            "duration": 0.1,
+            "inTrigger": true,
+            "triggerId": "trigger-2"
+        },
+        {
+            "id": 13,
+            "pitchName": "A3",
+            "note": 57,
+            "startTime": 2.12,
+            "duration": 0.17,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 14,
+            "pitchName": "G#3",
+            "note": 56,
+            "startTime": 2.26,
+            "duration": 0.26,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 15,
+            "pitchName": "G3",
+            "note": 55,
+            "startTime": 2.53,
+            "duration": 0.17,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 16,
+            "pitchName": "E3",
+            "note": 52,
+            "startTime": 2.67,
+            "duration": 0.23,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 17,
+            "pitchName": "F3",
+            "note": 53,
+            "startTime": 2.68,
+            "duration": 0.01,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 18,
+            "pitchName": "D#3",
+            "note": 51,
+            "startTime": 2.91,
+            "duration": 0.18,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 19,
+            "pitchName": "D3",
+            "note": 50,
+            "startTime": 3.09,
+            "duration": 0.28,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 20,
+            "pitchName": "C3",
+            "note": 48,
+            "startTime": 3.35,
+            "duration": 0.28,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 21,
+            "pitchName": "A1",
+            "note": 33,
+            "startTime": 3.49,
+            "duration": 0.12,
+            "inTrigger": true,
+            "triggerId": "trigger-3"
+        },
+        {
+            "id": 22,
+            "pitchName": "C2",
+            "note": 36,
+            "startTime": 3.49,
+            "duration": 0.14,
+            "inTrigger": true,
+            "triggerId": "trigger-3"
+        },
+        {
+            "id": 23,
+            "pitchName": "E2",
+            "note": 40,
+            "startTime": 3.49,
+            "duration": 0.13,
+            "inTrigger": true,
+            "triggerId": "trigger-3"
+        },
+        {
+            "id": 24,
+            "pitchName": "A2",
+            "note": 45,
+            "startTime": 3.78,
+            "duration": 0.17,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 25,
+            "pitchName": "C3",
+            "note": 48,
+            "startTime": 3.91,
+            "duration": 0.29,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 26,
+            "pitchName": "D3",
+            "note": 50,
+            "startTime": 4.18,
+            "duration": 0.17,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 27,
+            "pitchName": "D#3",
+            "note": 51,
+            "startTime": 4.33,
+            "duration": 0.3,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 28,
+            "pitchName": "D3",
+            "note": 50,
+            "startTime": 4.6,
+            "duration": 0.19,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 29,
+            "pitchName": "C3",
+            "note": 48,
+            "startTime": 4.75,
+            "duration": 0.25,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 30,
+            "pitchName": "A2",
+            "note": 45,
+            "startTime": 5.01,
+            "duration": 0.24,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 31,
+            "pitchName": "A1",
+            "note": 33,
+            "startTime": 5.17,
+            "duration": 0.15,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 32,
+            "pitchName": "C2",
+            "note": 36,
+            "startTime": 5.17,
+            "duration": 0.16,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 33,
+            "pitchName": "F1",
+            "note": 29,
+            "startTime": 5.17,
+            "duration": 0.19,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 34,
+            "pitchName": "A2",
+            "note": 45,
+            "startTime": 5.45,
+            "duration": 0.15,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 35,
+            "pitchName": "C3",
+            "note": 48,
+            "startTime": 5.58,
+            "duration": 0.32,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 36,
+            "pitchName": "D3",
+            "note": 50,
+            "startTime": 5.85,
+            "duration": 0.16,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 37,
+            "pitchName": "D#3",
+            "note": 51,
+            "startTime": 5.99,
+            "duration": 0.29,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 38,
+            "pitchName": "D3",
+            "note": 50,
+            "startTime": 6.25,
+            "duration": 0.18,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 39,
+            "pitchName": "C3",
+            "note": 48,
+            "startTime": 6.41,
+            "duration": 0.15,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 40,
+            "pitchName": "C3",
+            "note": 48,
+            "startTime": 6.81,
+            "duration": 1.2,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 41,
+            "pitchName": "E2",
+            "note": 40,
+            "startTime": 6.81,
+            "duration": 1.22,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 42,
+            "pitchName": "G2",
+            "note": 43,
+            "startTime": 6.81,
+            "duration": 1.16,
+            "inTrigger": false,
+            "triggerId": null
+        },
+        {
+            "id": 43,
+            "pitchName": "C2",
+            "note": 36,
+            "startTime": 6.81,
+            "duration": 1.17,
+            "inTrigger": false,
+            "triggerId": null
+        }
+    ],
+    "triggers": {
+        "head": "trigger-1",
+        "tail": "trigger-3",
+        "length": 3,
+        "nodes": [
+            {
+                "id": "trigger-1",
+                "startTime": 0.01,
+                "endTim": 0.15000000000000002,
+                "noteIds": [
+                    0,
+                    1,
+                    2
+                ],
+                "data": {},
+                "next": "trigger-2"
+            },
+            {
+                "id": "trigger-2",
+                "startTime": 1.89,
+                "endTim": 1.99,
+                "noteIds": [
+                    10,
+                    11,
+                    12
+                ],
+                "data": {},
+                "next": "trigger-3"
+            },
+            {
+                "id": "trigger-3",
+                "startTime": 3.49,
+                "endTim": 3.6300000000000003,
+                "noteIds": [
+                    21,
+                    22,
+                    23
+                ],
+                "data": {},
+                "next": null
+            }
+        ]
+    },
+    "lightingEvents": {
+        "head": "lighting-event-1",
+        "tail": "lighting-event-7",
+        "length": 7,
+        "nodes": [
+            {
+                "id": "lighting-event-1",
+                "startTriggerId": "trigger-1",
+                "stopTriggerId": "trigger-1",
+                "startDelay": 0,
+                "stopDelay": 0.5,
+                "startType": "P",
+                "stopType": "P",
+                "light": 1,
+                "color": "red",
+                "rangeBottom": 1,
+                "rangeTop": 100,
+                "startTime": 0.01,
+                "stopTime": 0.51,
+                "next": "lighting-event-2",
+                "data": "-"
+            },
+            {
+                "id": "lighting-event-2",
+                "startTriggerId": "trigger-1",
+                "stopTriggerId": "trigger-1",
+                "startDelay": 0,
+                "stopDelay": 0.5,
+                "startType": "P",
+                "stopType": "P",
+                "light": 2,
+                "color": "red",
+                "rangeBottom": 1,
+                "rangeTop": 100,
+                "startTime": 0.01,
+                "stopTime": 0.51,
+                "next": "lighting-event-3",
+                "data": "-"
+            },
+            {
+                "id": "lighting-event-3",
+                "startTriggerId": "trigger-1",
+                "stopTriggerId": "trigger-1",
+                "startDelay": 0,
+                "stopDelay": 0.5,
+                "startType": "P",
+                "stopType": "P",
+                "light": 3,
+                "color": "red",
+                "rangeBottom": 1,
+                "rangeTop": 100,
+                "startTime": 0.01,
+                "stopTime": 0.51,
+                "next": "lighting-event-4",
+                "data": "-"
+            },
+            {
+                "id": "lighting-event-4",
+                "startTriggerId": "trigger-2",
+                "stopTriggerId": "trigger-2",
+                "startDelay": 0,
+                "stopDelay": 0.5,
+                "startType": "P",
+                "stopType": "P",
+                "light": 1,
+                "color": "red",
+                "rangeBottom": 1,
+                "rangeTop": 25,
+                "startTime": 1.89,
+                "stopTime": 2.3899999999999997,
+                "next": "lighting-event-5",
+                "data": "-"
+            },
+            {
+                "id": "lighting-event-5",
+                "startTriggerId": "trigger-2",
+                "stopTriggerId": "trigger-2",
+                "startDelay": 0,
+                "stopDelay": 0.5,
+                "startType": "P",
+                "stopType": "P",
+                "light": 2,
+                "color": "green",
+                "rangeBottom": 1,
+                "rangeTop": 100,
+                "startTime": 1.89,
+                "stopTime": 2.3899999999999997,
+                "next": "lighting-event-6",
+                "data": "-"
+            },
+            {
+                "id": "lighting-event-6",
+                "startTriggerId": "trigger-2",
+                "stopTriggerId": "trigger-2",
+                "startDelay": 0,
+                "stopDelay": 0.5,
+                "startType": "P",
+                "stopType": "P",
+                "light": 3,
+                "color": "blue",
+                "rangeBottom": 1,
+                "rangeTop": 100,
+                "startTime": 1.89,
+                "stopTime": 2.3899999999999997,
+                "next": "lighting-event-7",
+                "data": "-"
+            },
+            {
+                "id": "lighting-event-7",
+                "startTriggerId": "trigger-3",
+                "stopTriggerId": "trigger-3",
+                "startDelay": 0,
+                "stopDelay": 0.5,
+                "startType": "P",
+                "stopType": "P",
+                "light": 1,
+                "color": "green",
+                "rangeBottom": 1,
+                "rangeTop": 100,
+                "startTime": 3.49,
+                "stopTime": 3.99,
+                "next": null,
+                "data": "strobe_in"
+            }
+        ]
+    }
+}

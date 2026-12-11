@@ -1,0 +1,245 @@
+<dialog id="addEventDialog" class="add-event-dialog"
+        aria-labelledby="addEventDialogTitle">
+
+    <div class="add-event-dialog-content">
+
+        <!-- HEADER: 10% -->
+        <header class="add-event-dialog-header">
+
+            <label class="apply-all-toggle" for="applyToAllLights">
+                <input id="applyToAllLights" type="checkbox">
+                <span>Apply to all lights</span>
+            </label>
+
+            <h2 id="addEventDialogTitle">Add Event</h2>
+
+            <button id="closeAddEventDialog"
+                    type="button"
+                    aria-label="Close dialog">×</button>
+
+        </header>
+
+
+        <!-- BODY: 80% by default -->
+        <div class="add-event-dialog-body">
+
+            <!-- COLUMN 1: Event configuration -->
+            <section class="dialog-panel dialog-panel-config">
+
+                <div class="add-event-dialog-fields single-light-control">
+
+                    <select id="dialogColorSelect"
+                            aria-label="Event color">
+                        <option value="" disabled selected>color</option>
+                        <option value="red">red</option>
+                        <option value="orange">orange</option>
+                        <option value="yellow">yellow</option>
+                        <option value="green">green</option>
+                        <option value="blue">blue</option>
+                        <option value="lightBlue">lightBlue</option>
+                        <option value="violet">violet</option>
+                        <option value="pink">pink</option>
+                        <option value="purple">purple</option>
+                        <option value="white">white</option>
+                    </select>
+
+                    <select id="dialogLightSelect"
+                            aria-label="Event light">
+                        <option value="" disabled selected>light</option>
+                        <option value="strand1">strand1</option>
+                        <option value="strand2">strand2</option>
+                        <option value="dmx">dmx</option>
+                    </select>
+
+                </div>
+
+                <!-- Existing strand range controls -->
+                <div class="strand-range-row single-light-control">
+
+                    <div class="strand-range-number">
+                        <input id="strandRangeStart"
+                               type="number"
+                               step="1"
+                               aria-label="Start light"
+                               disabled>
+
+                        <div class="strand-range-stepper">
+                            <button type="button" data-field="start"
+                                    data-delta="1"
+                                    aria-label="Increase start"
+                                    disabled>▲</button>
+                            <button type="button" data-field="start"
+                                    data-delta="-1"
+                                    aria-label="Decrease start"
+                                    disabled>▼</button>
+                        </div>
+                    </div>
+
+                    <span class="strand-range-separator">—</span>
+
+                    <div class="strand-range-number">
+                        <input id="strandRangeEnd"
+                               type="number"
+                               step="1"
+                               aria-label="End light"
+                               disabled>
+
+                        <div class="strand-range-stepper">
+                            <button type="button" data-field="end"
+                                    data-delta="1"
+                                    aria-label="Increase end"
+                                    disabled>▲</button>
+                            <button type="button" data-field="end"
+                                    data-delta="-1"
+                                    aria-label="Decrease end"
+                                    disabled>▼</button>
+                        </div>
+                    </div>
+
+                    <label class="strand-full-toggle">
+                        <input id="useFullStrand"
+                               type="checkbox"
+                               checked>
+                        <span>Use Full Strand</span>
+                    </label>
+
+                </div>
+
+                <!-- Populated by eventDialog.js when applying to all lights -->
+                <div id="allLightControls" class="all-light-controls" hidden></div>
+
+            </section>
+
+
+            <!-- COLUMN 2: Primary trigger -->
+            <section class="dialog-panel dialog-panel-primary">
+
+                <label class="dialog-time-row">
+
+                    <input id="dialogPrimaryTime"
+                           type="number"
+                           min="0"
+                           max="30"
+                           step="0.01"
+                           value="0.00"
+                           aria-label="Primary delay in seconds">
+
+                    <span>seconds after</span>
+
+                </label>
+
+                <!-- Reflects the option used to open the dialog -->
+               <button id="dialogPrimaryTrigger"
+                        class="dialog-trigger"
+                        type="button">
+                    ON PRESS
+                </button>
+
+                <!-- Primary note group -->
+                <button id="dialogPrimaryNotes"
+                        class="dialog-note-group"
+                        type="button">
+
+                    <span class="dialog-note-number">1</span>
+                    <span class="dialog-note-values">--</span>
+
+                </button>
+
+            </section>
+
+
+            <!-- COLUMN 3: Secondary trigger -->
+            <section class="dialog-panel dialog-panel-secondary">
+
+                <label class="dialog-time-row">
+
+                    <input id="dialogSecondaryTime"
+                           type="number"
+                           min="0"
+                           max="30"
+                           step="0.01"
+                           value="0.50"
+                           aria-label="Secondary delay in seconds">
+
+                    <span>seconds after</span>
+
+                </label>
+
+                <!-- Click to alternate trigger types -->
+               <button id="dialogSecondaryTrigger"
+                        class="dialog-trigger"
+                        type="button">
+                    ON PRESS
+                </button>
+                <!-- Secondary note group -->
+                <button id="dialogSecondaryNotes"
+                        class="dialog-note-group"
+                        type="button">
+
+                    <span class="dialog-note-number">1</span>
+                    <span class="dialog-note-values">--</span>
+
+                </button>
+
+                <!-- Create the LightingEvent -->
+                <button id="createLightingEventButton"
+                        class="dialog-enter-button"
+                        type="button">
+                    Enter
+                </button>
+
+            </section>
+
+        </div>
+
+
+        <!-- FOOTER: 10% by default, 80% when expanded -->
+        <footer class="add-event-dialog-footer">
+
+            <button id="toggleEventDialogFooter"
+                    class="add-event-dialog-footer-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="eventDialogFooterWorkspace">
+                Expand Effects ▴
+            </button>
+
+            <div id="eventDialogFooterWorkspace"
+                 class="add-event-dialog-footer-workspace">
+                <select id="effectSelect" aria-label="Lighting effect">
+                    <option value="" selected>
+                        Select Effect
+                    </option>
+                    <option value = "strobe_in">Strobe In</option>
+                    <option value = "strobe_out">Strobe Out</option>
+                    <option value = "fade_out">Fade Out</option>
+    
+                </select>
+            </div>
+
+        </footer>
+
+    </div>
+
+</dialog>
+
+<!-- Popup for selecting an existing Trigger -->
+<dialog id="triggerPickerDialog"
+        class="trigger-picker-dialog"
+        aria-labelledby="triggerPickerTitle">
+
+    <div class="trigger-picker-header">
+        <h2 id="triggerPickerTitle">Select Trigger</h2>
+
+        <button id="closeTriggerPicker"
+                type="button"
+                aria-label="Close Trigger picker">
+            ×
+        </button>
+    </div>
+
+    <div id="triggerPickerList"
+         class="trigger-picker-list">
+    </div>
+
+</dialog>
